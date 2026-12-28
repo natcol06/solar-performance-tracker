@@ -4,7 +4,7 @@ A Python and SQL pipeline that compares what a solar plant produced to what it s
 
 I built this to learn how solar performance engineering works: pulling production data and meteorological data, joining them, and using the gap between expected and actual output to find problems.
 
-![Dashboard showing plant 4136001](images/SolarDashboard.png)
+![Dashboard showing plant 4135001](images/SolarDashboard.png)
 
 ## Key findings
 
