@@ -1,6 +1,7 @@
 import sqlite3
 
 import pandas as pd
+import plotly.express as px
 import streamlit as st
 
 DB_PATH = "solar.db"
@@ -51,7 +52,25 @@ daily = query(
 st.line_chart(daily, x="day", y=["actual_kwh", "expected_kwh"], color=["#4da6ff", "#ffa64d"])
 
 st.subheader("Performance ratio by inverter")
-st.bar_chart(summary, x="inverter_id", y="performance_ratio")
+fig = px.bar(
+    summary,
+    x="performance_ratio",
+    y="inverter_id",
+    orientation="h",
+    hover_data={"performance_ratio": ":.3f", "lost_kwh": ":,.0f", "availability_pct": ":.1f"},
+    labels={
+        "performance_ratio": "Performance ratio",
+        "inverter_id": "Inverter",
+        "lost_kwh": "Energy lost (kWh)",
+        "availability_pct": "Availability (%)",
+    },
+    color_discrete_sequence=["#4da6ff"],
+    height=600,
+)
+# Plotly draws the first row at the bottom, so flip the axis to put the worst on top.
+fig.update_yaxes(autorange="reversed")
+fig.add_vline(x=1.0, line_dash="dash", line_color="gray", annotation_text="Expected")
+st.plotly_chart(fig)
 
 st.subheader("Flagged days")
 flags = query(
